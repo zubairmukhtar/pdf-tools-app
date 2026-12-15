@@ -50,8 +50,13 @@ jobs:
       - name: Configure SSH
         run: |
           mkdir -p ~/.ssh
-          printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/ec2_key
+          chmod 700 ~/.ssh
+          printf '%s' "$EC2_SSH_KEY" | sed 's/\\n/\n/g' | tr -d '\r' > ~/.ssh/ec2_key
           chmod 600 ~/.ssh/ec2_key
+          if ! ssh-keygen -y -P '' -f ~/.ssh/ec2_key > /dev/null 2>&1; then
+            echo "::error::EC2_SSH_KEY must be an unencrypted OpenSSH/PEM private key stored as multiline text (not a .pub key, PuTTY .ppk, or base64)." >&2
+            exit 1
+          fi
           ssh-keyscan -H "$EC2_HOST" >> ~/.ssh/known_hosts
 
       - name: Prepare deployment directory
@@ -69,9 +74,14 @@ jobs:
           "$EC2_USER@$EC2_HOST:/var/www/pdf-tools-app/"
 
       - name: Build and restart application
-        run: >-
-          ssh -i ~/.ssh/ec2_key "$EC2_USER@$EC2_HOST"
-          "cd /var/www/pdf-tools-app &&
-          npm ci &&
-          npm run build &&
-          pm2 reload pdf-tools-app"
+        run: |
+          ssh -i ~/.ssh/ec2_key "$EC2_USER@$EC2_HOST" '
+            set -e
+            cd /var/www/pdf-tools-app
+            npm ci
+            NODE_OPTIONS=--max-old-space-size=1024 npm run build
+            pm2 describe pdf-tools-app > /dev/null \
+              && pm2 reload pdf-tools-app \
+              || pm2 start npm --name pdf-tools-app -- start
+            pm2 save
+          '

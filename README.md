@@ -33,7 +33,7 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 The GitHub Actions workflow at `.github/workflows/deploy.yml` runs lint and build checks for pull requests and pushes to `main`. Successful pushes to `main` are then deployed over SSH to `/var/www/pdf-tools-app` on EC2.
 
-Add these repository secrets: `EC2_HOST`, `EC2_SSH_KEY` (the private SSH key), and `EC2_USER`. The EC2 instance must have Node.js/npm, rsync, and PM2 installed, and the app must already be registered in PM2 as `pdf-tools-app`. Configure `NEXT_PUBLIC_SITE_URL` in the deployment directory's `.env.production`; environment files are preserved during deployment.
+Add these repository secrets: `EC2_HOST`, `EC2_SSH_KEY` (the unencrypted OpenSSH/PEM private key, stored as multiline text), and `EC2_USER`. Do not use the `.pub` file, a PuTTY `.ppk`, or a base64-encoded key. The EC2 instance must have Node.js/npm, rsync, and PM2 installed, and the app must already be registered in PM2 as `pdf-tools-app`. Configure `NEXT_PUBLIC_SITE_URL` in the deployment directory's `.env.production`; environment files are preserved during deployment.
 
 ## Language support
 
