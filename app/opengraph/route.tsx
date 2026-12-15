@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import BrandMark from "../components/BrandMark";
 
 const size = {
   width: 1200,
@@ -31,9 +32,26 @@ export function GET() {
             background: "#1f2937",
           }}
         >
-          <div style={{ display: "flex", fontSize: 32, fontWeight: 700 }}>
-            <span style={{ color: "#f97316" }}>ez</span>
-            <span>pdfly</span>
+          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+            <BrandMark size={64} />
+            <div style={{ display: "flex", flexDirection: "column" }}>
+              <div style={{ display: "flex", fontSize: 40, fontWeight: 700 }}>
+                <span style={{ color: "#fb923c" }}>ez</span>
+                <span>pdfly</span>
+              </div>
+              <div
+                style={{
+                  marginTop: 8,
+                  color: "#94a3b8",
+                  fontSize: 15,
+                  fontWeight: 600,
+                  letterSpacing: 3,
+                  textTransform: "uppercase",
+                }}
+              >
+                PDF tools, made easy
+              </div>
+            </div>
           </div>
           <div style={{ marginTop: 46, fontSize: 66, fontWeight: 700, lineHeight: 1.1 }}>
             Free Online PDF Tools

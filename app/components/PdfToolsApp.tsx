@@ -6,6 +6,7 @@ import mammoth from "mammoth";
 import Link from "next/link";
 import PdfWorkspace from "./PdfWorkspace";
 import PdfCompressionWorkspace from "./PdfCompressionWorkspace";
+import BrandMark from "./BrandMark";
 import {
   ChevronDown,
   FileText,
@@ -168,9 +169,19 @@ export default function PdfToolsApp({ initialToolSlug }: { initialToolSlug?: str
 
       <header className="relative z-50 bg-neutral-950 text-white shadow-sm">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
-          <Link href="/" className="select-none text-2xl font-bold" aria-label="ezpdfly home">
-            <span className="text-orange-500">ez</span>
-            <span className="text-white">pdfly</span>
+          <Link href="/" className="flex select-none items-center gap-3" aria-label="ezpdfly home">
+            <span className="shrink-0 drop-shadow-[0_3px_8px_rgba(249,115,22,0.25)]">
+              <BrandMark size={42} />
+            </span>
+            <span className="flex flex-col">
+              <span className="text-[1.65rem] font-extrabold leading-none tracking-[-0.065em]">
+                <span className="text-orange-400">ez</span>
+                <span className="text-white">pdfly</span>
+              </span>
+              <span className="mt-1 text-[9px] font-semibold uppercase leading-none tracking-[0.2em] text-slate-400">
+                PDF tools, made easy
+              </span>
+            </span>
           </Link>
 
           <nav className="hidden items-center gap-8 text-sm font-medium text-slate-200 md:flex">
