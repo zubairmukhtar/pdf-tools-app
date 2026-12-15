@@ -32,8 +32,8 @@ export function GET() {
           }}
         >
           <div style={{ display: "flex", fontSize: 32, fontWeight: 700 }}>
-            <span style={{ color: "#f97316" }}>PDF</span>
-            <span>Tools</span>
+            <span style={{ color: "#f97316" }}>ez</span>
+            <span>pdfly</span>
           </div>
           <div style={{ marginTop: 46, fontSize: 66, fontWeight: 700, lineHeight: 1.1 }}>
             Free Online PDF Tools

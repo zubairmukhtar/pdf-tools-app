@@ -16,12 +16,12 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   title: {
-    default: "Free Online PDF Tools | PDF Tools",
-    template: "%s | PDF Tools",
+    default: "Free Online PDF Tools | ezpdfly",
+    template: "%s | ezpdfly",
   },
   description:
     "Free browser-based PDF tools to compress, merge, rotate, organize, remove, and extract PDF pages, plus convert images, text, and Word files.",
-  applicationName: "PDF Tools",
+  applicationName: "ezpdfly",
   category: "Utilities",
   keywords: [
     "free PDF tools",
@@ -40,18 +40,18 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "PDF Tools",
-    title: "Free Online PDF Tools | PDF Tools",
+    siteName: "ezpdfly",
+    title: "Free Online PDF Tools | ezpdfly",
     description:
       "Compress, merge, rotate, organize, and extract PDF pages with free browser-based tools.",
     url: siteUrl,
     images: siteUrl
-      ? [{ url: "/opengraph", width: 1200, height: 630, alt: "PDF Tools — free online PDF tools" }]
+      ? [{ url: "/opengraph", width: 1200, height: 630, alt: "ezpdfly — free online PDF tools" }]
       : undefined,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Free Online PDF Tools | PDF Tools",
+    title: "Free Online PDF Tools | ezpdfly",
     description:
       "Compress, merge, rotate, organize, and extract PDF pages with free browser-based tools.",
     images: siteUrl ? ["/opengraph"] : undefined,
@@ -84,7 +84,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {
                 "@context": "https://schema.org",
                 "@type": "WebSite",
-                name: "PDF Tools",
+                name: "ezpdfly",
                 description: metadata.description,
                 url: siteUrl,
                 inLanguage: "en",
@@ -92,7 +92,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {
                 "@context": "https://schema.org",
                 "@type": "SoftwareApplication",
-                name: "PDF Tools",
+                name: "ezpdfly",
                 applicationCategory: "UtilitiesApplication",
                 operatingSystem: "Web",
                 description: metadata.description,

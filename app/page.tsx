@@ -23,13 +23,13 @@ export const metadata: Metadata = {
   alternates: siteUrl ? { canonical: "/" } : undefined,
   openGraph: {
     type: "website",
-    siteName: "PDF Tools",
+    siteName: "ezpdfly",
     title: "Free Online PDF Tools to Merge, Organize & Convert Files",
     description:
       "Compress, merge, organize, rotate, remove, and extract PDF pages online for free. Convert JPG, PNG, TXT, and DOCX files to PDF in your browser.",
     url: siteUrl,
     images: siteUrl
-      ? [{ url: "/opengraph", width: 1200, height: 630, alt: "PDF Tools — free online PDF tools" }]
+      ? [{ url: "/opengraph", width: 1200, height: 630, alt: "ezpdfly — free online PDF tools" }]
       : undefined,
   },
   twitter: {

@@ -28,14 +28,14 @@ export async function generateMetadata({
     alternates: siteUrl ? { canonical: path } : undefined,
     openGraph: {
       type: "website",
-      title: `${tool.name} | PDF Tools`,
+      title: `${tool.name} | ezpdfly`,
       description: seoContent.description,
       url: siteUrl ? `${siteUrl}${path}` : undefined,
       images: siteUrl ? ["/opengraph"] : undefined,
     },
     twitter: {
       card: "summary_large_image",
-      title: `${tool.name} | PDF Tools`,
+      title: `${tool.name} | ezpdfly`,
       description: seoContent.description,
       images: siteUrl ? ["/opengraph"] : undefined,
     },

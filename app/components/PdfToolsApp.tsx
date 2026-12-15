@@ -168,10 +168,9 @@ export default function PdfToolsApp({ initialToolSlug }: { initialToolSlug?: str
 
       <header className="relative z-50 bg-neutral-950 text-white shadow-sm">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
-          <Link href="/" className="select-none text-2xl font-bold" aria-label={t("PDF Tools home")}>
-            <span className="text-orange-500">PDF</span>
-            <span className="text-white">Tools</span>
-            <span className="text-orange-500">.</span>
+          <Link href="/" className="select-none text-2xl font-bold" aria-label="ezpdfly home">
+            <span className="text-orange-500">ez</span>
+            <span className="text-white">pdfly</span>
           </Link>
 
           <nav className="hidden items-center gap-8 text-sm font-medium text-slate-200 md:flex">
