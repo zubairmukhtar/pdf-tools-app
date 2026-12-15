@@ -29,11 +29,11 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deploy to EC2
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The GitHub Actions workflow at `.github/workflows/deploy.yml` runs lint and build checks for pull requests and pushes to `main`. Successful pushes to `main` are then deployed over SSH to `/var/www/pdf-tools-app` on EC2.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Add these repository secrets: `EC2_HOST`, `EC2_SSH_KEY` (the private SSH key), and `EC2_USER`. The EC2 instance must have Node.js/npm, rsync, and PM2 installed, and the app must already be registered in PM2 as `pdf-tools-app`. Configure `NEXT_PUBLIC_SITE_URL` in the deployment directory's `.env.production`; environment files are preserved during deployment.
 
 ## Language support
 
