@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420" fill="none">
+  <rect width="600" height="420" rx="32" fill="#FFF7ED"/>
+  <rect x="68" y="62" width="464" height="296" rx="22" fill="#fff" stroke="#E2E8F0" stroke-width="2"/>
+  <path d="M68 85a23 23 0 0 1 23-23h418a23 23 0 0 1 23 23v30H68V85Z" fill="#F8FAFC"/>
+  <circle cx="95" cy="86" r="6" fill="#FB923C"/>
+  <circle cx="115" cy="86" r="6" fill="#FDBA74"/>
+  <circle cx="135" cy="86" r="6" fill="#FED7AA"/>
+  <rect x="100" y="143" width="172" height="186" rx="14" fill="#FFF7ED"/>
+  <path d="M148 173h76M148 193h76M148 213h55M148 261h76M148 281h60" stroke="#CBD5E1" stroke-width="8" stroke-linecap="round"/>
+  <rect x="128" y="232" width="117" height="25" rx="8" fill="#FFEDD5"/>
+  <path d="M301 234h46m-15-15 15 15-15 15" stroke="#F97316" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="367" y="143" width="132" height="186" rx="14" fill="#fff" stroke="#FED7AA" stroke-width="2"/>
+  <path d="M393 176h80M393 197h80M393 218h64" stroke="#CBD5E1" stroke-width="8" stroke-linecap="round"/>
+  <rect x="388" y="249" width="90" height="34" rx="10" fill="#F97316"/>
+  <path d="m410 265 8 8 18-19" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="433" y="311" fill="#9A3412" font-family="Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle">READY TO SAVE</text>
+</svg>

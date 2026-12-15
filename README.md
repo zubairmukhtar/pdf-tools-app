@@ -34,3 +34,15 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Language support
+
+Use the language selector in the header to change the interface language. The selection is saved in browser storage and restored on the next visit. Language options, translations, and the English fallback are defined in [`app/lib/i18n.ts`](./app/lib/i18n.ts).
+
+When adding or changing interface copy, pass the English source text through `translate` and add its translation to each supported language dictionary. Text without a dictionary entry falls back to English.
+
+## Search engine setup
+
+Set `NEXT_PUBLIC_SITE_URL` to the canonical production origin (for example, `https://your-domain.com`) before deploying. It is used for canonical, social, robots, and sitemap URLs; those absolute URLs are omitted until the variable is configured. The root layout provides page metadata and SoftwareApplication/WebSite structured data, while `app/robots.ts`, `app/sitemap.ts`, and `app/opengraph/route.tsx` provide crawler and sharing assets.
+
+Each PDF tool has a shareable route in the form `/{tool-slug}`, such as `/word-to-pdf`. Tool pages include tool-specific metadata, instructions, tips, visible FAQs, and FAQ structured data. These routes are included in the sitemap when `NEXT_PUBLIC_SITE_URL` is configured. The older two-segment tool URLs redirect to the canonical single-segment route.

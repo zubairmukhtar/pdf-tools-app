@@ -1,0 +1,409 @@
+"use client";
+
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { jsPDF } from "jspdf";
+import mammoth from "mammoth";
+import Link from "next/link";
+import PdfWorkspace from "./PdfWorkspace";
+import PdfCompressionWorkspace from "./PdfCompressionWorkspace";
+import {
+  ChevronDown,
+  FileText,
+  Upload,
+  X,
+} from "lucide-react";
+import {
+  getLanguageSnapshot,
+  getServerLanguageSnapshot,
+  languages,
+  saveLanguage,
+  subscribeToLanguage,
+  translate,
+  type LanguageCode,
+} from "../lib/i18n";
+import { getToolPath, tools, type Tool } from "../lib/tools";
+
+const submenuIconColors: Record<string, string> = {
+  "merge-pdf": "bg-violet-100 text-violet-700",
+  "rotate-pdf": "bg-sky-100 text-sky-700",
+  "remove-pages": "bg-rose-100 text-rose-700",
+  "organize-pdf": "bg-cyan-100 text-cyan-700",
+  "compress-pdf": "bg-blue-100 text-blue-700",
+  "grayscale-pdf": "bg-slate-200 text-slate-700",
+  "extract-pdf-pages": "bg-amber-100 text-amber-700",
+  "repair-pdf": "bg-red-100 text-red-700",
+  "jpg-to-pdf": "bg-orange-100 text-orange-700",
+  "png-to-pdf": "bg-emerald-100 text-emerald-700",
+  "bmp-to-pdf": "bg-lime-100 text-lime-700",
+  "tiff-to-pdf": "bg-teal-100 text-teal-700",
+  "word-to-pdf": "bg-indigo-100 text-indigo-700",
+  "powerpoint-to-pdf": "bg-fuchsia-100 text-fuchsia-700",
+  "txt-to-pdf": "bg-purple-100 text-purple-700",
+  "excel-to-pdf": "bg-green-100 text-green-700",
+};
+
+export default function PdfToolsApp({ initialToolSlug }: { initialToolSlug?: string }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const language = useSyncExternalStore(
+    subscribeToLanguage,
+    getLanguageSnapshot,
+    getServerLanguageSnapshot,
+  );
+  const [languagePickerOpen, setLanguagePickerOpen] = useState(false);
+  const [processing, setProcessing] = useState(false);
+  const [activeTool] = useState<Tool | null>(() =>
+    initialToolSlug ? tools.find((tool) => tool.slug === initialToolSlug) ?? null : null,
+  );
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+  const [dragging, setDragging] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const t = (text: string, values?: Record<string, string | number>) =>
+    translate(language, text, values);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+  }, [language]);
+
+  function chooseLanguage(code: LanguageCode) {
+    saveLanguage(code);
+    setLanguagePickerOpen(false);
+  }
+
+  useEffect(() => {
+    if (!languagePickerOpen) return;
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setLanguagePickerOpen(false);
+    }
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [languagePickerOpen]);
+
+  function openFilePicker() {
+    if (!activeTool || !fileInputRef.current) return;
+    fileInputRef.current.accept = activeTool.accept;
+    fileInputRef.current.multiple = Boolean(activeTool.multiple);
+    fileInputRef.current.click();
+  }
+
+  function handleFiles(files: FileList | null) {
+    if (!files || !activeTool) return;
+    setSelectedFiles(activeTool.multiple ? Array.from(files) : [files[0]]);
+  }
+
+  async function handleFile(event: React.ChangeEvent<HTMLInputElement>) {
+    handleFiles(event.target.files);
+    event.target.value = "";
+  }
+
+  async function processFile() {
+    const file = selectedFiles[0];
+    if (!file || !activeTool) return;
+    const extension = file.name.split(".").pop()?.toLowerCase();
+    const isDocx = activeTool.name === "Word to PDF" && extension === "docx";
+    if (
+      activeTool.accept !== ".txt" &&
+      activeTool.accept !== "image/jpeg" &&
+      activeTool.accept !== "image/png" &&
+      !isDocx
+    ) {
+      alert(t('The "{tool}" tool requires a backend server for this file format.', { tool: t(activeTool.name) }));
+      return;
+    }
+
+    setProcessing(true);
+    try {
+      if (activeTool.accept === ".txt" || isDocx) {
+        const text = isDocx
+          ? (await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() })).value
+          : await file.text();
+        const pdf = new jsPDF();
+        const lines = pdf.splitTextToSize(text, 180);
+        const lineHeight = 7;
+        const pageHeight = pdf.internal.pageSize.getHeight();
+        const linesPerPage = Math.floor((pageHeight - 30) / lineHeight);
+        for (let index = 0; index < lines.length; index += linesPerPage) {
+          if (index > 0) pdf.addPage();
+          pdf.text(lines.slice(index, index + linesPerPage), 15, 15);
+        }
+        pdf.save(isDocx ? "converted-word.pdf" : "converted-text.pdf");
+      } else {
+        const dataUrl = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result));
+          reader.onerror = () => reject(reader.error);
+          reader.readAsDataURL(file);
+        });
+        const image = await new Promise<HTMLImageElement>((resolve, reject) => {
+          const img = new window.Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error("Unable to load image"));
+          img.src = dataUrl;
+        });
+        const pdf = new jsPDF();
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+        const ratio = Math.min(pageWidth / image.width, pageHeight / image.height);
+        const width = image.width * ratio;
+        const height = image.height * ratio;
+        const format = file.type === "image/png" ? "PNG" : "JPEG";
+        pdf.addImage(dataUrl, format, (pageWidth - width) / 2, (pageHeight - height) / 2, width, height);
+        pdf.save("converted-image.pdf");
+      }
+    } catch {
+      alert(t("The selected file could not be converted."));
+    } finally {
+      setProcessing(false);
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-white text-slate-800">
+      {processing && (
+        <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white/85">
+          <div className="mb-4 h-14 w-14 animate-spin rounded-full border-4 border-orange-100 border-t-orange-500" />
+          <p className="text-lg font-bold text-orange-600">{t("Processing...")}</p>
+        </div>
+      )}
+
+      <header className="relative z-50 bg-neutral-950 text-white shadow-sm">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
+          <Link href="/" className="select-none text-2xl font-bold" aria-label={t("PDF Tools home")}>
+            <span className="text-orange-500">PDF</span>
+            <span className="text-white">Tools</span>
+            <span className="text-orange-500">.</span>
+          </Link>
+
+          <nav className="hidden items-center gap-8 text-sm font-medium text-slate-200 md:flex">
+            <Link href="/" className="transition hover:text-orange-400">{t("Home")}</Link>
+            <Link href={getToolPath(tools[0].slug)} className="transition hover:text-orange-400">{t("Merge PDF")}</Link>
+            <Link href={getToolPath(tools[4].slug)} className="transition hover:text-orange-400">{t("Compress PDF")}</Link>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
+              className="flex items-center gap-1 transition hover:text-orange-400"
+              aria-expanded={menuOpen}
+            >
+              {t("All PDF Tools")}
+              <ChevronDown className={`h-4 w-4 transition-transform ${menuOpen ? "rotate-180" : ""}`} />
+            </button>
+          </nav>
+
+          <button
+            type="button"
+            onClick={() => setLanguagePickerOpen(true)}
+            className="flex items-center gap-2 text-sm font-medium text-slate-200 transition hover:text-orange-400"
+            aria-haspopup="dialog"
+            aria-expanded={languagePickerOpen}
+          >
+            <span aria-hidden="true">{languages.find((item) => item.code === language)?.flag}</span>
+            <span>{languages.find((item) => item.code === language)?.name}</span>
+          </button>
+        </div>
+
+        {menuOpen && (
+          <div className="absolute left-0 top-full w-full border-b border-slate-200 bg-white shadow-xl">
+            <div className="mx-auto max-w-7xl px-6 py-8">
+              <div className="grid grid-cols-2 gap-8 lg:grid-cols-5">
+                {[
+                  [t("Merge & Edit"), tools.slice(0, 4)],
+                  [t("Optimize & Extract"), tools.slice(4, 8)],
+                  [t("Convert To PDF"), tools.slice(8, 16)],
+                  [t("Convert From PDF"), []],
+                  [t("PDF Security"), []],
+                ].map(([title, items]) => (
+                  <div key={String(title)}>
+                    <h4 className="mb-4 text-sm font-bold text-slate-900">{String(title)}</h4>
+                    {Array.isArray(items) && items.length > 0 ? (
+                      <ul className="space-y-3">
+                        {items.map((tool) => (
+                          <li key={tool.name}>
+                            <Link href={getToolPath(tool.slug)} className="flex items-center gap-3 text-left text-sm text-slate-600 hover:text-orange-600">
+                              <span className={`flex h-9 w-9 flex-none items-center justify-center rounded-lg shadow-sm ${submenuIconColors[tool.slug] ?? "bg-orange-50 text-orange-600"}`}>
+                                <tool.icon aria-hidden="true" className="h-4 w-4" />
+                              </span>
+                              {t(tool.name)}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="text-sm text-slate-400">{t("Available soon")}</p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </header>
+
+      <main className="mx-auto max-w-7xl px-6 py-12">
+        <div className="mb-12 text-center">
+          {activeTool ? (
+            <>
+              <div className="mb-6 flex items-center justify-center gap-3">
+                <h1 className="text-3xl font-bold tracking-tight text-slate-800 md:text-4xl">{activeTool.name}</h1>
+                <Link
+                  href="/"
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                  aria-label={t("Close uploader")}
+                >
+                  <X className="h-5 w-5" />
+                </Link>
+              </div>
+              <p className="mb-6 text-lg text-slate-600">{t(activeTool.description)}</p>
+
+              {activeTool.accept === "application/pdf" && selectedFiles.length > 0 ? (
+                activeTool.slug === "compress-pdf" ? (
+                  <PdfCompressionWorkspace
+                    key={`${selectedFiles[0].name}:${selectedFiles[0].size}`}
+                    file={selectedFiles[0]}
+                    language={language}
+                  />
+                ) : (
+                  <PdfWorkspace
+                    key={selectedFiles.map((file) => `${file.name}:${file.size}`).join("|")}
+                    initialFiles={selectedFiles}
+                    toolName={activeTool.name}
+                    language={language}
+                  />
+                )
+              ) : (
+              <div
+                onDragOver={(event) => {
+                  event.preventDefault();
+                  setDragging(true);
+                }}
+                onDragLeave={() => setDragging(false)}
+                onDrop={(event) => {
+                  event.preventDefault();
+                  setDragging(false);
+                  handleFiles(event.dataTransfer.files);
+                }}
+                className={`mx-auto flex min-h-72 max-w-5xl flex-col items-center justify-center rounded-xl border-2 border-orange-500 bg-orange-50 px-6 py-10 transition ${
+                  dragging ? "bg-orange-100" : ""
+                }`}
+              >
+                <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl text-orange-600">
+                  <activeTool.icon className="h-14 w-14" strokeWidth={1.5} />
+                </div>
+                {selectedFiles.length > 0 ? (
+                  <div className="mb-5 w-full max-w-md space-y-2">
+                    {selectedFiles.map((file) => (
+                      <div key={file.name} className="flex items-center justify-between rounded-lg bg-white px-4 py-3 text-sm shadow-sm">
+                        <span className="truncate pr-3 text-slate-700">{file.name}</span>
+                        <span className="flex-none text-slate-400">{new Intl.NumberFormat(language, { maximumFractionDigits: 1 }).format(file.size / 1024)} KB</span>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+                <button
+                  type="button"
+                  onClick={openFilePicker}
+                  className="flex items-center gap-2 rounded-md bg-white px-6 py-3 text-sm font-bold text-slate-800 shadow-md transition hover:bg-slate-50"
+                >
+                  <Upload className="h-5 w-5" />
+                  {t("Choose Files")}
+                </button>
+                <p className="mt-3 text-sm text-slate-600">
+                  {t("or drop {format} here", {
+                    format: t(activeTool.accept.startsWith(".")
+                      ? "files"
+                      : activeTool.accept.includes("/")
+                        ? activeTool.accept.split("/").pop()?.toUpperCase() ?? "files"
+                        : "files"),
+                  })}
+                </p>
+                {selectedFiles.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={processFile}
+                    className="mt-5 rounded-md bg-orange-500 px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-orange-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
+                  >
+                    {t(activeTool.name.includes("To PDF") || activeTool.name.includes("to PDF")
+                      ? "Convert to PDF"
+                      : "Process PDF")}
+                  </button>
+                )}
+              </div>
+              )}
+            </>
+          ) : (
+            <>
+              <h1 className="mb-4 text-3xl font-bold tracking-tight text-slate-800 md:text-5xl">{t("Free Online PDF Tools")}</h1>
+              <p className="mb-8 text-lg text-slate-600">{t("Your Favorite PDF Tools In One Place! All are 100% FREE and easy to use!")}</p>
+            </>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {tools.map((tool) => (
+            <Link
+              key={tool.name}
+              href={getToolPath(tool.slug)}
+              className="tool-card rounded-xl border border-transparent bg-[#fff7ed] p-6 text-left"
+            >
+              <div className="relative mb-4 h-10 w-10">
+                <tool.icon className="h-10 w-10 text-orange-600" strokeWidth={1.5} />
+                {tool.badge && (
+                  <span className="absolute bottom-0 right-0 rounded bg-[#fff7ed] px-0.5 text-[9px] font-bold leading-none text-orange-700">
+                    {tool.badge}
+                  </span>
+                )}
+              </div>
+              <h3 className="mb-1.5 text-lg font-bold text-slate-900">{t(tool.name)}</h3>
+              <p className="text-sm leading-snug text-slate-600">{t(tool.description)}</p>
+            </Link>
+          ))}
+        </div>
+      </main>
+
+      {languagePickerOpen && (
+        <div
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-900/60 p-4"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setLanguagePickerOpen(false);
+          }}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="language-picker-title"
+            className="relative max-h-[85vh] w-full max-w-md overflow-y-auto rounded-lg bg-white px-6 py-7 text-slate-900 shadow-2xl"
+          >
+            <button
+              type="button"
+              onClick={() => setLanguagePickerOpen(false)}
+              className="absolute right-3 top-3 rounded p-1 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
+              aria-label={t("Close language selector")}
+            >
+              <X className="h-4 w-4" />
+            </button>
+            <h2 id="language-picker-title" className="mb-5 text-center text-base font-bold">
+              {t("Select language")}
+            </h2>
+            <div className="grid grid-cols-2 gap-x-5 gap-y-1">
+              {languages.map((item) => (
+                <button
+                  key={item.code}
+                  type="button"
+                  onClick={() => chooseLanguage(item.code)}
+                  aria-current={language === item.code ? "true" : undefined}
+                  className={`flex items-center gap-2 rounded px-3 py-2 text-left text-sm transition hover:bg-orange-50 hover:text-orange-700 ${
+                    language === item.code ? "bg-orange-50 font-semibold text-orange-700" : "text-slate-700"
+                  }`}
+                >
+                  <span aria-hidden="true">{item.flag}</span>
+                  <span>{item.name}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        </div>
+      )}
+
+      <input ref={fileInputRef} type="file" accept="image/jpeg,image/png" onChange={handleFile} className="hidden" />
+    </div>
+  );
+}

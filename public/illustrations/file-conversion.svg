@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420" fill="none">
+  <rect width="600" height="420" rx="32" fill="#FFF7ED"/>
+  <circle cx="483" cy="82" r="52" fill="#FED7AA" opacity=".55"/>
+  <circle cx="104" cy="336" r="34" fill="#FFEDD5"/>
+  <rect x="73" y="77" width="214" height="268" rx="22" fill="#fff" stroke="#E2E8F0" stroke-width="2"/>
+  <path d="M108 119h94M108 141h132M108 163h108M108 185h117" stroke="#CBD5E1" stroke-width="9" stroke-linecap="round"/>
+  <rect x="104" y="235" width="88" height="38" rx="10" fill="#DBEAFE"/>
+  <text x="148" y="260" fill="#2563EB" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">DOCX</text>
+  <path d="M302 211h83m-20-20 20 20-20 20" stroke="#F97316" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="389" y="77" width="139" height="268" rx="22" fill="#fff" stroke="#FED7AA" stroke-width="3"/>
+  <path d="M425 121h68M425 145h68M425 169h50M425 246h68M425 270h56" stroke="#CBD5E1" stroke-width="8" stroke-linecap="round"/>
+  <rect x="414" y="199" width="92" height="39" rx="10" fill="#F97316"/>
+  <text x="460" y="225" fill="#fff" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">PDF</text>
+  <path d="M94 97h16" stroke="#F97316" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="512" cy="319" r="7" fill="#F97316"/>
+</svg>
