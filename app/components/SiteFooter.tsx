@@ -19,6 +19,7 @@ const conversionTools = [
   "png-to-pdf",
   "word-to-pdf",
   "txt-to-pdf",
+  "excel-to-pdf",
 ];
 
 function ToolLinks({ slugs }: { slugs: string[] }) {

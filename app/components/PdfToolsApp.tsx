@@ -46,6 +46,75 @@ const submenuIconColors: Record<string, string> = {
   "unlock-pdf": "bg-emerald-100 text-emerald-700",
 };
 
+async function convertExcelWorkbook(file: File) {
+  const XLSX = await import("@e965/xlsx");
+  const { default: autoTable } = await import("jspdf-autotable");
+  const workbook = XLSX.read(await file.arrayBuffer(), {
+    type: "array",
+    cellDates: true,
+  });
+  const pdf = new jsPDF({ orientation: "landscape", format: "a4", unit: "mm" });
+  let hasContent = false;
+
+  for (const [sheetIndex, sheetName] of workbook.SheetNames.entries()) {
+    if (workbook.Workbook?.Sheets?.[sheetIndex]?.Hidden) continue;
+
+    const worksheet = workbook.Sheets[sheetName];
+    if (!worksheet) {
+      throw new Error(`Could not read worksheet "${sheetName}".`);
+    }
+
+    const rows = XLSX.utils.sheet_to_json<unknown[]>(worksheet, {
+      header: 1,
+      raw: false,
+      defval: "",
+      blankrows: false,
+    });
+    const tableRows = rows.map((row) => row.map((value) => String(value ?? "")));
+    const columnCount = tableRows.reduce(
+      (maxColumns, row) => Math.max(maxColumns, row.length),
+      0,
+    );
+    if (columnCount === 0) continue;
+
+    const normalizedRows = tableRows.map((row) =>
+      Array.from({ length: columnCount }, (_, columnIndex) => row[columnIndex] ?? ""),
+    );
+    if (hasContent) pdf.addPage();
+
+    pdf.setFont("helvetica", "bold");
+    pdf.setFontSize(12);
+    pdf.setTextColor(30, 41, 59);
+    pdf.text(sheetName, 10, 12);
+    autoTable(pdf, {
+      startY: 18,
+      head: [normalizedRows[0]],
+      body: normalizedRows.slice(1),
+      theme: "grid",
+      horizontalPageBreak: true,
+      horizontalPageBreakRepeat: 0,
+      styles: {
+        fontSize: 7,
+        cellPadding: 1.5,
+        overflow: "linebreak",
+      },
+      headStyles: {
+        fillColor: [22, 101, 52],
+        textColor: 255,
+      },
+      margin: { top: 18, right: 8, bottom: 10, left: 8 },
+    });
+    hasContent = true;
+  }
+
+  if (!hasContent) {
+    throw new Error("This workbook has no visible cell data to convert.");
+  }
+
+  const baseName = file.name.replace(/\.(xlsx?|xls)$/i, "");
+  pdf.save(`${baseName}-converted.pdf`);
+}
+
 export default function PdfToolsApp({ initialToolSlug }: { initialToolSlug?: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const language = useSyncExternalStore(
@@ -130,19 +199,23 @@ export default function PdfToolsApp({ initialToolSlug }: { initialToolSlug?: str
     if (!file || !activeTool) return;
     const extension = file.name.split(".").pop()?.toLowerCase();
     const isDocx = activeTool.name === "Word to PDF" && extension === "docx";
+    const isExcel = activeTool.slug === "excel-to-pdf" && /\.(xlsx|xls)$/i.test(file.name);
     if (
       activeTool.accept !== ".txt" &&
       activeTool.accept !== "image/jpeg" &&
       activeTool.accept !== "image/png" &&
-      !isDocx
+      !isDocx &&
+      !isExcel
     ) {
-      alert(t('The "{tool}" tool requires a backend server for this file format.', { tool: t(activeTool.name) }));
+      alert(t("This file format is not supported in this browser version."));
       return;
     }
 
     setProcessing(true);
     try {
-      if (activeTool.accept === ".txt" || isDocx) {
+      if (isExcel) {
+        await convertExcelWorkbook(file);
+      } else if (activeTool.accept === ".txt" || isDocx) {
         const text = isDocx
           ? (await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() })).value
           : await file.text();
@@ -179,8 +252,12 @@ export default function PdfToolsApp({ initialToolSlug }: { initialToolSlug?: str
         pdf.addImage(dataUrl, format, (pageWidth - width) / 2, (pageHeight - height) / 2, width, height);
         pdf.save("converted-image.pdf");
       }
-    } catch {
-      alert(t("The selected file could not be converted."));
+    } catch (conversionError) {
+      console.error("Could not convert the selected file.", conversionError);
+      const reason = conversionError instanceof Error
+        ? conversionError.message
+        : t("Unknown conversion error.");
+      alert(`${t("The selected file could not be converted.")} ${reason}`);
     } finally {
       setProcessing(false);
     }

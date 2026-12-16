@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@mssio/qpdf-wasm": "^1.1.0",
+    "@e965/xlsx": "^0.20.3",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.9",
     "jszip": "^3.10.2",

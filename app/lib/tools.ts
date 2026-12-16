@@ -43,7 +43,7 @@ export const tools: Tool[] = [
   { slug: "word-to-pdf", name: "Word to PDF", description: "Convert DOCX Word documents to PDF; legacy DOC files are not supported", icon: FileText, badge: "W", accept: ".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" },
   { slug: "powerpoint-to-pdf", name: "Powerpoint To PDF", description: "PowerPoint to PDF conversion is not available in this browser version yet", icon: FileType, badge: "P", accept: ".ppt,.pptx,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation" },
   { slug: "txt-to-pdf", name: "TXT To PDF", description: "Convert text files to PDF documents", icon: FileText, badge: "TXT", accept: ".txt" },
-  { slug: "excel-to-pdf", name: "Excel To PDF", description: "Excel to PDF conversion is not available in this browser version yet", icon: FileSpreadsheet, badge: "X", accept: ".xls,.xlsx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" },
+  { slug: "excel-to-pdf", name: "Excel To PDF", description: "Convert XLS and XLSX spreadsheet data into a PDF in your browser", icon: FileSpreadsheet, badge: "X", accept: ".xls,.xlsx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" },
   { slug: "protect-pdf", name: "Protect PDF", description: "Add a password and encrypt your PDF file", icon: LockKeyhole, accept: "application/pdf" },
   { slug: "unlock-pdf", name: "Unlock PDF", description: "Remove password encryption from a PDF when you know its password", icon: UnlockKeyhole, accept: "application/pdf" },
 ];

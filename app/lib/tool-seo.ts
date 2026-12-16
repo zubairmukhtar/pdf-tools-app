@@ -297,20 +297,20 @@ export const toolSeoContent: Record<string, ToolSeoContent> = {
     ],
   },
   "excel-to-pdf": {
-    description: "Excel to PDF conversion is not available in this browser version.",
-    intro: "Excel conversion is not implemented in the current browser version. Export the spreadsheet to PDF from Excel or another compatible spreadsheet app.",
+    description: "Convert XLS and XLSX spreadsheet data into a PDF in your browser.",
+    intro: "Convert visible worksheet data into landscape PDF tables in your browser. The converter keeps cell values and worksheet names; it does not reproduce spreadsheet styling, charts, or formulas without cached results.",
     steps: [
-      "Open the spreadsheet in Excel or a compatible spreadsheet app.",
-      "Set the print area and page orientation, then choose Export or Save As PDF.",
-      "Review the PDF to ensure columns and rows fit the pages.",
+      "Choose an XLS or XLSX workbook from your device.",
+      "The converter creates a separate landscape PDF with a table for each visible worksheet.",
+      "Review the downloaded PDF to check the table layout and values.",
     ],
     tips: [
-      "Use print preview to adjust scaling and page breaks before exporting.",
-      "Set the print area to avoid including empty rows or columns.",
+      "Only visible worksheets are included in the exported PDF.",
+      "Spreadsheet formatting, charts, and formulas without cached results are not reproduced.",
     ],
     faqs: [
-      { question: "Can I convert XLS or XLSX files on this page?", answer: "Not currently. Excel conversion is not implemented in this browser version." },
-      { question: "How do I keep spreadsheet columns on one page?", answer: "Use print preview in your spreadsheet app and adjust scaling or page orientation before exporting." },
+      { question: "Which Excel formats can I convert?", answer: "The tool accepts XLS and XLSX workbooks." },
+      { question: "Will the PDF preserve my spreadsheet formatting and charts?", answer: "No. It exports visible cell values as tables; it does not reproduce styling, charts, or formulas that do not have cached results." },
     ],
   },
 };

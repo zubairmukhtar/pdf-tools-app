@@ -20,7 +20,7 @@ const faqs = [
   {
     question: "Which formats can I convert to PDF?",
     answer:
-      "The available converters support JPG and PNG images, plain-text TXT files, and DOCX Word documents. DOCX conversion extracts text, so complex formatting, tables, and images may not be retained.",
+      "The available converters support JPG and PNG images, plain-text TXT files, DOCX Word documents, and XLS or XLSX spreadsheets. Excel conversion exports visible cell values as tables; it does not reproduce spreadsheet styling or charts.",
   },
 ];
 
@@ -120,16 +120,17 @@ export default function HomeSeoContent() {
               Convert supported files in a few steps
             </h3>
             <p className="mb-6 leading-7 text-blue-50">
-              Create a PDF from a JPG or PNG image, a plain-text TXT file, or a
-              DOCX Word document. DOCX conversion extracts text rather than
-              reproducing the full page layout, so review the downloaded file
-              before sharing it.
+              Create a PDF from a JPG or PNG image, a plain-text TXT file, a
+              DOCX Word document, or an XLS/XLSX workbook. Document and
+              spreadsheet conversions focus on text and cell values rather
+              than reproducing every original layout or style.
             </p>
             <ul className="flex flex-wrap gap-x-5 gap-y-3">
               <li><Link className={brightLinkClassName} href="/jpg-to-pdf">JPG to PDF</Link></li>
               <li><Link className={brightLinkClassName} href="/png-to-pdf">PNG to PDF</Link></li>
               <li><Link className={brightLinkClassName} href="/word-to-pdf">DOCX to PDF</Link></li>
               <li><Link className={brightLinkClassName} href="/txt-to-pdf">TXT to PDF</Link></li>
+              <li><Link className={brightLinkClassName} href="/excel-to-pdf">Excel to PDF</Link></li>
             </ul>
           </div>
         </article>

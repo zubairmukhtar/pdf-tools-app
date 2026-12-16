@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s | ezpdfly",
   },
   description:
-    "Free browser-based PDF tools to compress, merge, rotate, organize, protect, unlock, remove, and extract PDF pages, plus convert images, text, and Word files.",
+    "Free browser-based PDF tools to compress, merge, rotate, organize, protect, unlock, remove, and extract PDF pages, plus convert Excel, image, text, and Word files.",
   applicationName: "ezpdfly",
   category: "Utilities",
   keywords: [
@@ -38,6 +38,7 @@ export const metadata: Metadata = {
     "PNG to PDF",
     "Word to PDF",
     "TXT to PDF",
+    "Excel to PDF",
   ],
   alternates: siteUrl ? { canonical: "/" } : undefined,
   openGraph: {
@@ -116,6 +117,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   "Unlock password-protected PDF files",
                   "Convert JPG and PNG images to PDF",
                   "Convert TXT and DOCX files to PDF",
+                  "Convert XLS and XLSX workbooks to PDF",
                 ],
               },
             ]).replace(/</g, "\\u003c"),
