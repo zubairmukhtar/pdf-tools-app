@@ -215,14 +215,14 @@ export default function PdfCompressionWorkspace({
   }).format(percentage);
 
   return (
-    <section className="mx-auto max-w-5xl overflow-hidden rounded-xl border-2 border-violet-500 bg-white text-left shadow-lg shadow-violet-950/5">
+    <section className="mx-auto max-w-5xl overflow-hidden rounded-xl border-2 border-orange-500 bg-white text-left shadow-lg shadow-orange-950/5">
       {step === "file" && (
         <>
-          <div className="flex min-h-12 items-center justify-between gap-3 bg-violet-500 px-5 py-2">
+          <div className="flex min-h-12 items-center justify-between gap-3 bg-orange-500 px-5 py-2">
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="flex h-8 w-8 items-center justify-center rounded-md bg-white text-slate-700 transition hover:bg-violet-100"
+              className="flex h-8 w-8 items-center justify-center rounded-md bg-white text-slate-700 transition hover:bg-orange-100"
               title={t("Add PDF")}
               aria-label={t("Add PDF")}
             >
@@ -270,7 +270,7 @@ export default function PdfCompressionWorkspace({
                     </span>
                   ) : (
                     <span
-                      className="h-5 w-5 animate-spin rounded-full border-2 border-violet-200 border-t-violet-600"
+                      className="h-5 w-5 animate-spin rounded-full border-2 border-orange-200 border-t-orange-600"
                       role="status"
                       aria-label={t("Loading PDF preview")}
                     />
@@ -283,11 +283,11 @@ export default function PdfCompressionWorkspace({
             </div>
           </div>
 
-          <div className="flex justify-center bg-violet-500 px-5 py-2">
+          <div className="flex justify-center bg-orange-500 px-5 py-2">
             <button
               type="button"
               onClick={() => setStep("level")}
-              className="rounded-md bg-white px-5 py-2 text-base font-bold text-slate-800 shadow-sm transition hover:bg-violet-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="rounded-md bg-white px-5 py-2 text-base font-bold text-slate-800 shadow-sm transition hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               {t("Select Compression Level")}
             </button>
@@ -319,8 +319,8 @@ export default function PdfCompressionWorkspace({
                 key={option.id}
                 className={`flex cursor-pointer items-center gap-4 rounded-md border px-4 py-3 transition ${
                   compressionLevel === option.id
-                    ? "border-violet-500 shadow-md shadow-violet-950/10"
-                    : "border-violet-100 hover:border-violet-300"
+                    ? "border-orange-500 shadow-md shadow-orange-950/10"
+                    : "border-orange-100 hover:border-orange-300"
                 }`}
               >
                 <input
@@ -360,7 +360,7 @@ export default function PdfCompressionWorkspace({
             <button
               type="button"
               onClick={() => void compress()}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-violet-500 px-5 py-2.5 text-base font-semibold text-white transition hover:bg-violet-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-orange-500 px-5 py-2.5 text-base font-semibold text-white transition hover:bg-orange-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
             >
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
               {t("Compress File")}
@@ -384,8 +384,8 @@ export default function PdfCompressionWorkspace({
                   {formatFileSize(file.size, language)}
                 </p>
               </div>
-              <div className="rounded-xl border border-violet-200 bg-violet-50 p-5">
-                <p className="text-sm font-semibold text-violet-800">{t("Compressed size")}</p>
+              <div className="rounded-xl border border-orange-200 bg-orange-50 p-5">
+                <p className="text-sm font-semibold text-orange-800">{t("Compressed size")}</p>
                 <p className="mt-2 text-2xl font-extrabold text-slate-900">
                   {compressedFile
                     ? formatFileSize(compressedFile.size, language)
@@ -405,7 +405,7 @@ export default function PdfCompressionWorkspace({
                   {progress !== null && <span>{progress}%</span>}
                 </div>
                 <progress
-                  className="h-2 w-full accent-violet-600"
+                  className="h-2 w-full accent-orange-600"
                   max={100}
                   value={progress ?? undefined}
                   aria-label={t("Compression progress")}
@@ -463,7 +463,7 @@ export default function PdfCompressionWorkspace({
                 <button
                   type="button"
                   onClick={downloadCompressedFile}
-                  className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-violet-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600"
+                  className="inline-flex items-center gap-2 rounded-lg bg-orange-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-orange-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
                 >
                   <Download aria-hidden="true" className="h-4 w-4" />
                   {t(bytesSaved >= 0 ? "Download compressed PDF" : "Download recompressed PDF")}
