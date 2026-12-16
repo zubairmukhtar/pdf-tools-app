@@ -92,6 +92,40 @@ export const toolSeoContent: Record<string, ToolSeoContent> = {
       { question: "Will my text remain selectable?", answer: "Yes. This compressor recompresses PDF streams without converting pages into images, so text stays selectable and vector graphics remain vectors." },
     ],
   },
+  "protect-pdf": {
+    description: "Add a password and encrypt your PDF file with AES-256 in your browser.",
+    intro: "Set and confirm an opening password to encrypt a PDF with AES-256. The tool creates a protected copy and leaves your original file unchanged.",
+    steps: [
+      "Choose the PDF file you want to protect.",
+      "Enter a password of at least 8 characters and confirm it.",
+      "Select Encrypt PDF, then download the protected copy.",
+    ],
+    tips: [
+      "Use a long, unique passphrase and store it somewhere safe.",
+      "The password cannot be recovered if you forget it.",
+    ],
+    faqs: [
+      { question: "Does this change my original PDF?", answer: "No. The tool creates a separate encrypted copy and leaves the original file unchanged." },
+      { question: "Can a forgotten password be recovered?", answer: "No. Keep the password safe; this tool cannot recover it if it is lost." },
+    ],
+  },
+  "unlock-pdf": {
+    description: "Remove password encryption from a PDF in your browser when you provide its password.",
+    intro: "Enter the password for a PDF you are authorized to access. The tool removes encryption and creates a separate unlocked copy.",
+    steps: [
+      "Choose the password-protected PDF file.",
+      "Enter its password and select Unlock PDF.",
+      "Download the unlocked copy.",
+    ],
+    tips: [
+      "You must know the PDF password to unlock the file.",
+      "The original encrypted PDF remains unchanged.",
+    ],
+    faqs: [
+      { question: "Can I unlock a PDF without its password?", answer: "No. You must provide the correct password to remove PDF encryption." },
+      { question: "Does unlocking change my original file?", answer: "No. The tool creates a separate unlocked copy and leaves the original unchanged." },
+    ],
+  },
   "grayscale-pdf": {
     description: "Grayscale conversion is not available in this browser version; use the workspace for PDF page edits.",
     intro: "This page currently does not convert PDF colors to grayscale. The PDF workspace can still help you organize, rotate, remove, combine, or extract pages.",

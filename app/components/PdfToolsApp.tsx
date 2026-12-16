@@ -6,6 +6,7 @@ import mammoth from "mammoth";
 import Link from "next/link";
 import PdfWorkspace from "./PdfWorkspace";
 import PdfCompressionWorkspace from "./PdfCompressionWorkspace";
+import PdfPasswordWorkspace from "./PdfPasswordWorkspace";
 import BrandMark from "./BrandMark";
 import {
   ChevronDown,
@@ -41,6 +42,8 @@ const submenuIconColors: Record<string, string> = {
   "powerpoint-to-pdf": "bg-fuchsia-100 text-fuchsia-700",
   "txt-to-pdf": "bg-purple-100 text-purple-700",
   "excel-to-pdf": "bg-green-100 text-green-700",
+  "protect-pdf": "bg-orange-100 text-orange-700",
+  "unlock-pdf": "bg-emerald-100 text-emerald-700",
 };
 
 export default function PdfToolsApp({ initialToolSlug }: { initialToolSlug?: string }) {
@@ -301,7 +304,7 @@ export default function PdfToolsApp({ initialToolSlug }: { initialToolSlug?: str
                   [t("Optimize & Extract"), tools.slice(4, 8)],
                   [t("Convert To PDF"), tools.slice(8, 16)],
                   [t("Convert From PDF"), []],
-                  [t("PDF Security"), []],
+                  [t("PDF Security"), tools.slice(16)],
                 ].map(([title, items]) => (
                   <div key={String(title)}>
                     <h4 className="mb-4 text-sm font-bold text-slate-900">{String(title)}</h4>
@@ -360,6 +363,13 @@ export default function PdfToolsApp({ initialToolSlug }: { initialToolSlug?: str
                     file={selectedFiles[0]}
                     language={language}
                     onFileChange={(file) => setSelectedFiles(file ? [file] : [])}
+                  />
+                ) : activeTool.slug === "protect-pdf" || activeTool.slug === "unlock-pdf" ? (
+                  <PdfPasswordWorkspace
+                    key={`${selectedFiles[0].name}:${selectedFiles[0].size}:${selectedFiles[0].lastModified}`}
+                    file={selectedFiles[0]}
+                    language={language}
+                    mode={activeTool.slug === "protect-pdf" ? "protect" : "unlock"}
                   />
                 ) : (
                   <PdfWorkspace

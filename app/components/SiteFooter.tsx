@@ -110,7 +110,7 @@ export default function SiteFooter() {
 
           <nav aria-label="More PDF tools">
             <h3 className="text-sm font-bold text-white">More tools</h3>
-            <ToolLinks slugs={["remove-pages", "grayscale-pdf", "repair-pdf"]} />
+            <ToolLinks slugs={["remove-pages", "protect-pdf", "unlock-pdf", "grayscale-pdf", "repair-pdf"]} />
           </nav>
         </div>
 

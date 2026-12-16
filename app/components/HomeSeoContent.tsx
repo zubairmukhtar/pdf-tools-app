@@ -5,7 +5,7 @@ const faqs = [
   {
     question: "What can I do with these free online PDF tools?",
     answer:
-      "You can merge PDF files, organize pages, rotate pages, remove unwanted pages, and extract selected pages. You can also create PDFs from JPG and PNG images, TXT files, and DOCX Word documents.",
+      "You can merge PDF files, organize pages, rotate pages, remove unwanted pages, extract selected pages, protect a PDF with a password, or unlock a PDF when you know its password. You can also create PDFs from JPG and PNG images, TXT files, and DOCX Word documents.",
   },
   {
     question: "How do I merge PDF files?",
@@ -86,7 +86,9 @@ export default function HomeSeoContent() {
               <li><Link className={linkClassName} href="/rotate-pdf">Rotate pages</Link></li>
               <li><Link className={linkClassName} href="/remove-pages">Remove pages</Link></li>
               <li><Link className={linkClassName} href="/extract-pdf-pages">Extract pages</Link></li>
-                <li><Link className={linkClassName} href="/compress-pdf">Compress PDF</Link></li>
+              <li><Link className={linkClassName} href="/compress-pdf">Compress PDF</Link></li>
+              <li><Link className={linkClassName} href="/protect-pdf">Protect PDF</Link></li>
+              <li><Link className={linkClassName} href="/unlock-pdf">Unlock PDF</Link></li>
             </ul>
           </div>
           <div className="rounded-3xl bg-gradient-to-br from-orange-200 via-amber-100 to-white p-3 sm:p-5">

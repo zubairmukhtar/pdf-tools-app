@@ -6,11 +6,13 @@ import {
   FileType,
   Grid2X2,
   Image as ImageIcon,
+  LockKeyhole,
   Minimize2,
   Palette,
   RotateCcw,
   Scissors,
   Trash2,
+  UnlockKeyhole,
   Wrench,
   type LucideIcon,
 } from "lucide-react";
@@ -42,6 +44,8 @@ export const tools: Tool[] = [
   { slug: "powerpoint-to-pdf", name: "Powerpoint To PDF", description: "PowerPoint to PDF conversion is not available in this browser version yet", icon: FileType, badge: "P", accept: ".ppt,.pptx,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation" },
   { slug: "txt-to-pdf", name: "TXT To PDF", description: "Convert text files to PDF documents", icon: FileText, badge: "TXT", accept: ".txt" },
   { slug: "excel-to-pdf", name: "Excel To PDF", description: "Excel to PDF conversion is not available in this browser version yet", icon: FileSpreadsheet, badge: "X", accept: ".xls,.xlsx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" },
+  { slug: "protect-pdf", name: "Protect PDF", description: "Add a password and encrypt your PDF file", icon: LockKeyhole, accept: "application/pdf" },
+  { slug: "unlock-pdf", name: "Unlock PDF", description: "Remove password encryption from a PDF when you know its password", icon: UnlockKeyhole, accept: "application/pdf" },
 ];
 
 export function getToolBySlug(slug: string): Tool | undefined {

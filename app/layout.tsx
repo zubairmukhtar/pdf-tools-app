@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s | ezpdfly",
   },
   description:
-    "Free browser-based PDF tools to compress, merge, rotate, organize, remove, and extract PDF pages, plus convert images, text, and Word files.",
+    "Free browser-based PDF tools to compress, merge, rotate, organize, protect, unlock, remove, and extract PDF pages, plus convert images, text, and Word files.",
   applicationName: "ezpdfly",
   category: "Utilities",
   keywords: [
@@ -32,6 +32,8 @@ export const metadata: Metadata = {
     "organize PDF",
     "remove PDF pages",
     "extract PDF pages",
+    "protect PDF with password",
+    "unlock PDF with password",
     "JPG to PDF",
     "PNG to PDF",
     "Word to PDF",
@@ -44,7 +46,7 @@ export const metadata: Metadata = {
     siteName: "ezpdfly",
     title: "Free Online PDF Tools | ezpdfly",
     description:
-      "Compress, merge, rotate, organize, and extract PDF pages with free browser-based tools.",
+      "Compress, merge, rotate, organize, protect, and unlock PDF files with free browser-based tools.",
     url: siteUrl,
     images: siteUrl
       ? [{ url: "/opengraph", width: 1200, height: 630, alt: "ezpdfly — free online PDF tools" }]
@@ -54,7 +56,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Free Online PDF Tools | ezpdfly",
     description:
-      "Compress, merge, rotate, organize, and extract PDF pages with free browser-based tools.",
+      "Compress, merge, rotate, organize, protect, and unlock PDF files with free browser-based tools.",
     images: siteUrl ? ["/opengraph"] : undefined,
   },
   robots: {
@@ -110,6 +112,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   "Rotate PDF pages",
                   "Organize and remove PDF pages",
                   "Extract PDF pages",
+                  "Protect PDF files with AES-256 password encryption",
+                  "Unlock password-protected PDF files",
                   "Convert JPG and PNG images to PDF",
                   "Convert TXT and DOCX files to PDF",
                 ],
