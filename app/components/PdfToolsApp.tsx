@@ -267,9 +267,10 @@ export default function PdfToolsApp({ initialToolSlug }: { initialToolSlug?: str
               {activeTool.accept === "application/pdf" && selectedFiles.length > 0 ? (
                 activeTool.slug === "compress-pdf" ? (
                   <PdfCompressionWorkspace
-                    key={`${selectedFiles[0].name}:${selectedFiles[0].size}`}
+                    key={`${selectedFiles[0].name}:${selectedFiles[0].size}:${selectedFiles[0].lastModified}`}
                     file={selectedFiles[0]}
                     language={language}
+                    onFileChange={(file) => setSelectedFiles(file ? [file] : [])}
                   />
                 ) : (
                   <PdfWorkspace
