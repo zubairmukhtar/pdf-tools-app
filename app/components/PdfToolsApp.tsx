@@ -58,6 +58,10 @@ export default function PdfToolsApp({ initialToolSlug }: { initialToolSlug?: str
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [dragging, setDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const menuCloseTimerRef = useRef<number | null>(null);
+  const isMoreToolsActive = Boolean(
+    activeTool && activeTool.slug !== tools[0].slug && activeTool.slug !== tools[4].slug,
+  );
   const t = (text: string, values?: Record<string, string | number>) =>
     translate(language, text, values);
 
@@ -79,6 +83,27 @@ export default function PdfToolsApp({ initialToolSlug }: { initialToolSlug?: str
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [languagePickerOpen]);
+
+  useEffect(() => () => {
+    if (menuCloseTimerRef.current !== null) {
+      window.clearTimeout(menuCloseTimerRef.current);
+    }
+  }, []);
+
+  function cancelMenuClose() {
+    if (menuCloseTimerRef.current !== null) {
+      window.clearTimeout(menuCloseTimerRef.current);
+      menuCloseTimerRef.current = null;
+    }
+  }
+
+  function scheduleMenuClose() {
+    cancelMenuClose();
+    menuCloseTimerRef.current = window.setTimeout(() => {
+      setMenuOpen(false);
+      menuCloseTimerRef.current = null;
+    }, 160);
+  }
 
   function openFilePicker() {
     if (!activeTool || !fileInputRef.current) return;
@@ -167,31 +192,73 @@ export default function PdfToolsApp({ initialToolSlug }: { initialToolSlug?: str
         </div>
       )}
 
-      <header className="relative z-50 bg-neutral-950 text-white shadow-sm">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
-          <Link href="/" className="flex select-none items-center gap-3" aria-label="ezpdfly home">
-            <span className="shrink-0 drop-shadow-[0_3px_8px_rgba(249,115,22,0.25)]">
+      <header className="relative z-50 overflow-visible border-b border-white/10 bg-gradient-to-r from-slate-950 via-slate-900 to-orange-950 text-white shadow-xl shadow-orange-950/10">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[15%] top-0 h-32 w-64 rounded-full bg-orange-500/10 blur-3xl"
+        />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/80 to-transparent" />
+        <div className="relative mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+          <Link href="/" className="flex min-w-0 select-none items-center gap-2.5 sm:gap-3" aria-label="ezpdfly home">
+            <span className="shrink-0 rounded-2xl shadow-lg shadow-orange-950/30">
               <BrandMark size={42} />
             </span>
             <span className="flex flex-col">
-              <span className="text-[1.65rem] font-extrabold leading-none tracking-[-0.065em]">
+              <span className="text-[1.55rem] font-extrabold leading-none tracking-[-0.065em] sm:text-[1.65rem]">
                 <span className="text-orange-400">ez</span>
                 <span className="text-white">pdfly</span>
               </span>
-              <span className="mt-1 text-[9px] font-semibold uppercase leading-none tracking-[0.2em] text-slate-400">
+              <span className="mt-1 text-[8px] font-semibold uppercase leading-none tracking-[0.16em] text-orange-100/70 sm:text-[9px] sm:tracking-[0.2em]">
                 PDF tools, made easy
               </span>
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-8 text-sm font-medium text-slate-200 md:flex">
-            <Link href="/" className="transition hover:text-orange-400">{t("Home")}</Link>
-            <Link href={getToolPath(tools[0].slug)} className="transition hover:text-orange-400">{t("Merge PDF")}</Link>
-            <Link href={getToolPath(tools[4].slug)} className="transition hover:text-orange-400">{t("Compress PDF")}</Link>
+          <nav
+            aria-label={t("Main navigation")}
+            onMouseEnter={cancelMenuClose}
+            onMouseLeave={scheduleMenuClose}
+            className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.05] p-1.5 text-sm font-medium text-slate-200 shadow-inner shadow-white/[0.03] backdrop-blur md:flex"
+          >
+            <Link
+              href="/"
+              aria-current={!activeTool ? "page" : undefined}
+              className={`rounded-full px-3.5 py-2 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-orange-500/15 hover:text-orange-200 ${
+                !activeTool ? "bg-orange-500 font-bold text-white shadow-md shadow-orange-950/30" : ""
+              }`}
+            >
+              {t("Home")}
+            </Link>
+            <Link
+              href={getToolPath(tools[0].slug)}
+              aria-current={activeTool?.slug === tools[0].slug ? "page" : undefined}
+              className={`rounded-full px-3.5 py-2 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-orange-500/15 hover:text-orange-200 ${
+                activeTool?.slug === tools[0].slug
+                  ? "bg-orange-500 font-bold text-white shadow-md shadow-orange-950/30"
+                  : ""
+              }`}
+            >
+              {t("Merge PDF")}
+            </Link>
+            <Link
+              href={getToolPath(tools[4].slug)}
+              aria-current={activeTool?.slug === tools[4].slug ? "page" : undefined}
+              className={`rounded-full px-4 py-2 font-bold transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-orange-500 hover:text-white hover:shadow-md hover:shadow-orange-950/30 ${
+                activeTool?.slug === tools[4].slug ? "bg-orange-500 text-white shadow-md shadow-orange-950/30" : "text-slate-200"
+              }`}
+            >
+              {t("Compress PDF")}
+            </Link>
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
-              className="flex items-center gap-1 transition hover:text-orange-400"
+              onMouseEnter={() => {
+                cancelMenuClose();
+                setMenuOpen(true);
+              }}
+              className={`flex items-center gap-1 rounded-full px-3.5 py-2 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-orange-500/15 hover:text-orange-200 ${
+                menuOpen || isMoreToolsActive ? "bg-orange-500/15 text-orange-200" : ""
+              }`}
               aria-expanded={menuOpen}
             >
               {t("All PDF Tools")}
@@ -201,18 +268,32 @@ export default function PdfToolsApp({ initialToolSlug }: { initialToolSlug?: str
 
           <button
             type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.06] px-3 py-2 text-xs font-semibold text-slate-100 transition hover:border-orange-300/40 hover:bg-white/10 hover:text-orange-200 md:hidden"
+            aria-expanded={menuOpen}
+          >
+            {t("Tools")}
+            <ChevronDown className={`h-4 w-4 transition-transform ${menuOpen ? "rotate-180" : ""}`} />
+          </button>
+
+          <button
+            type="button"
             onClick={() => setLanguagePickerOpen(true)}
-            className="flex items-center gap-2 text-sm font-medium text-slate-200 transition hover:text-orange-400"
+            className="flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3 py-2 text-sm font-medium text-slate-200 transition hover:border-orange-300/40 hover:bg-white/10 hover:text-orange-200 sm:px-3.5"
             aria-haspopup="dialog"
             aria-expanded={languagePickerOpen}
           >
             <span aria-hidden="true">{languages.find((item) => item.code === language)?.flag}</span>
-            <span>{languages.find((item) => item.code === language)?.name}</span>
+            <span className="hidden sm:inline">{languages.find((item) => item.code === language)?.name}</span>
           </button>
         </div>
 
         {menuOpen && (
-          <div className="absolute left-0 top-full w-full border-b border-slate-200 bg-white shadow-xl">
+          <div
+            onMouseEnter={cancelMenuClose}
+            onMouseLeave={scheduleMenuClose}
+            className="absolute left-0 top-full w-full border-b border-slate-200 bg-white shadow-2xl shadow-slate-950/15"
+          >
             <div className="mx-auto max-w-7xl px-6 py-8">
               <div className="grid grid-cols-2 gap-8 lg:grid-cols-5">
                 {[
@@ -228,7 +309,15 @@ export default function PdfToolsApp({ initialToolSlug }: { initialToolSlug?: str
                       <ul className="space-y-3">
                         {items.map((tool) => (
                           <li key={tool.name}>
-                            <Link href={getToolPath(tool.slug)} className="flex items-center gap-3 text-left text-sm text-slate-600 hover:text-orange-600">
+                            <Link
+                              href={getToolPath(tool.slug)}
+                              aria-current={activeTool?.slug === tool.slug ? "page" : undefined}
+                              className={`flex items-center gap-3 rounded-lg px-2 py-1.5 text-left text-sm transition-all duration-300 ease-out hover:bg-orange-50 hover:text-orange-700 ${
+                                activeTool?.slug === tool.slug
+                                  ? "bg-orange-50 font-semibold text-orange-700"
+                                  : "text-slate-600"
+                              }`}
+                            >
                               <span className={`flex h-9 w-9 flex-none items-center justify-center rounded-lg shadow-sm ${submenuIconColors[tool.slug] ?? "bg-orange-50 text-orange-600"}`}>
                                 <tool.icon aria-hidden="true" className="h-4 w-4" />
                               </span>
