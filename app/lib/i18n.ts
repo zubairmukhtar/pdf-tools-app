@@ -45,6 +45,8 @@ const translations: Partial<Record<LanguageCode, Record<string, string>>> = {
     "Loading PDF pages...": "Chargement des pages PDF...", "Save & Download": "Enregistrer et télécharger",
     "Add PDF files": "Ajouter des fichiers PDF", "No pages remain. Add another PDF to continue.": "Il ne reste aucune page. Ajoutez un autre PDF pour continuer.",
     "Close language selector": "Fermer le sélecteur de langue",
+    "Cloud picker setup is incomplete. Configure the public keys in the deployment environment.": "La configuration du sélecteur cloud est incomplète. Configurez les clés publiques dans l’environnement de déploiement.",
+    "Could not load the selected PDF from cloud storage.": "Impossible de charger le PDF sélectionné depuis le stockage cloud.",
     Selected: "sélectionné(s)", "Saving...": "Enregistrement...",
     "Please choose PDF files.": "Veuillez choisir des fichiers PDF.",
     "Keep at least one page in the PDF.": "Conservez au moins une page dans le PDF.",
@@ -65,6 +67,8 @@ const translations: Partial<Record<LanguageCode, Record<string, string>>> = {
     "Loading PDF pages...": "Memuat halaman PDF...", "Save & Download": "Simpan & Unduh",
     "Add PDF files": "Tambah file PDF", "No pages remain. Add another PDF to continue.": "Tidak ada halaman tersisa. Tambahkan PDF lain untuk melanjutkan.",
     "Close language selector": "Tutup pemilih bahasa",
+    "Cloud picker setup is incomplete. Configure the public keys in the deployment environment.": "Penyiapan pemilih cloud belum lengkap. Atur kunci publik di lingkungan deployment.",
+    "Could not load the selected PDF from cloud storage.": "Tidak dapat memuat PDF yang dipilih dari penyimpanan cloud.",
     Selected: "Dipilih", "Saving...": "Menyimpan...",
     "Please choose PDF files.": "Silakan pilih file PDF.",
     "Keep at least one page in the PDF.": "Simpan setidaknya satu halaman dalam PDF.",
@@ -82,6 +86,8 @@ const translations: Partial<Record<LanguageCode, Record<string, string>>> = {
     "Loading PDF pages...": "Memuatkan halaman PDF...", "Save & Download": "Simpan & Muat Turun",
     "Add PDF files": "Tambah fail PDF", "No pages remain. Add another PDF to continue.": "Tiada halaman yang tinggal. Tambah PDF lain untuk meneruskan.",
     "Close language selector": "Tutup pemilih bahasa",
+    "Cloud picker setup is incomplete. Configure the public keys in the deployment environment.": "Persediaan pemilih awan belum lengkap. Konfigurasikan kunci awam dalam persekitaran deployment.",
+    "Could not load the selected PDF from cloud storage.": "Tidak dapat memuatkan PDF yang dipilih daripada storan awan.",
   },
   da: {
     Home: "Hjem", "All PDF Tools": "Alle PDF-værktøjer", "Available soon": "Kommer snart",
@@ -95,6 +101,8 @@ const translations: Partial<Record<LanguageCode, Record<string, string>>> = {
     "Loading PDF pages...": "Indlæser PDF-sider...", "Save & Download": "Gem og download",
     "Add PDF files": "Tilføj PDF-filer", "No pages remain. Add another PDF to continue.": "Der er ingen sider tilbage. Tilføj en anden PDF for at fortsætte.",
     "Close language selector": "Luk sprogvalg",
+    "Cloud picker setup is incomplete. Configure the public keys in the deployment environment.": "Opsætningen af cloudvælgeren er ufuldstændig. Konfigurer de offentlige nøgler i deploymiljøet.",
+    "Could not load the selected PDF from cloud storage.": "Den valgte PDF kunne ikke indlæses fra cloudlageret.",
   },
   de: {
     Home: "Startseite", "All PDF Tools": "Alle PDF-Tools", "Available soon": "Demnächst verfügbar",
@@ -111,6 +119,8 @@ const translations: Partial<Record<LanguageCode, Record<string, string>>> = {
     "Loading PDF pages...": "PDF-Seiten werden geladen...", "Save & Download": "Speichern und herunterladen",
     "Add PDF files": "PDF-Dateien hinzufügen", "No pages remain. Add another PDF to continue.": "Keine Seiten mehr vorhanden. Füge eine weitere PDF hinzu, um fortzufahren.",
     "Close language selector": "Sprachauswahl schließen",
+    "Cloud picker setup is incomplete. Configure the public keys in the deployment environment.": "Die Einrichtung der Cloud-Auswahl ist unvollständig. Konfiguriere die öffentlichen Schlüssel in der Deployment-Umgebung.",
+    "Could not load the selected PDF from cloud storage.": "Die ausgewählte PDF konnte nicht aus dem Cloud-Speicher geladen werden.",
     Selected: "ausgewählt", "Saving...": "Wird gespeichert...",
     "Please choose PDF files.": "Bitte wähle PDF-Dateien aus.",
     "Keep at least one page in the PDF.": "Behalte mindestens eine Seite im PDF.",
@@ -131,6 +141,8 @@ const translations: Partial<Record<LanguageCode, Record<string, string>>> = {
     "Loading PDF pages...": "Cargando páginas PDF...", "Save & Download": "Guardar y descargar",
     "Add PDF files": "Añadir archivos PDF", "No pages remain. Add another PDF to continue.": "No quedan páginas. Añade otro PDF para continuar.",
     "Close language selector": "Cerrar selector de idioma",
+    "Cloud picker setup is incomplete. Configure the public keys in the deployment environment.": "La configuración del selector en la nube está incompleta. Configura las claves públicas en el entorno de despliegue.",
+    "Could not load the selected PDF from cloud storage.": "No se pudo cargar el PDF seleccionado desde el almacenamiento en la nube.",
     Selected: "seleccionados", "Saving...": "Guardando...",
     "Please choose PDF files.": "Elige archivos PDF.",
     "Keep at least one page in the PDF.": "Conserva al menos una página en el PDF.",
@@ -148,6 +160,8 @@ const translations: Partial<Record<LanguageCode, Record<string, string>>> = {
     "Loading PDF pages...": "Caricamento pagine PDF...", "Save & Download": "Salva e scarica",
     "Add PDF files": "Aggiungi file PDF", "No pages remain. Add another PDF to continue.": "Non ci sono più pagine. Aggiungi un altro PDF per continuare.",
     "Close language selector": "Chiudi selettore lingua",
+    "Cloud picker setup is incomplete. Configure the public keys in the deployment environment.": "La configurazione del selettore cloud è incompleta. Configura le chiavi pubbliche nell'ambiente di distribuzione.",
+    "Could not load the selected PDF from cloud storage.": "Impossibile caricare il PDF selezionato dallo spazio di archiviazione cloud.",
   },
   nl: {
     Home: "Home", "All PDF Tools": "Alle PDF-tools", "Available soon": "Binnenkort beschikbaar",
@@ -161,6 +175,8 @@ const translations: Partial<Record<LanguageCode, Record<string, string>>> = {
     "Loading PDF pages...": "PDF-pagina's laden...", "Save & Download": "Opslaan en downloaden",
     "Add PDF files": "PDF-bestanden toevoegen", "No pages remain. Add another PDF to continue.": "Er zijn geen pagina's over. Voeg een andere PDF toe om door te gaan.",
     "Close language selector": "Taalselectie sluiten",
+    "Cloud picker setup is incomplete. Configure the public keys in the deployment environment.": "De configuratie van de cloudkiezer is onvolledig. Stel de openbare sleutels in de deploymentomgeving in.",
+    "Could not load the selected PDF from cloud storage.": "De geselecteerde PDF kon niet uit de cloudopslag worden geladen.",
   },
   pl: {
     Home: "Strona główna", "All PDF Tools": "Wszystkie narzędzia PDF", "Available soon": "Wkrótce dostępne",
@@ -174,6 +190,8 @@ const translations: Partial<Record<LanguageCode, Record<string, string>>> = {
     "Loading PDF pages...": "Wczytywanie stron PDF...", "Save & Download": "Zapisz i pobierz",
     "Add PDF files": "Dodaj pliki PDF", "No pages remain. Add another PDF to continue.": "Brak stron. Dodaj kolejny plik PDF, aby kontynuować.",
     "Close language selector": "Zamknij wybór języka",
+    "Cloud picker setup is incomplete. Configure the public keys in the deployment environment.": "Konfiguracja selektora chmurowego jest niekompletna. Skonfiguruj klucze publiczne w środowisku wdrożeniowym.",
+    "Could not load the selected PDF from cloud storage.": "Nie udało się wczytać wybranego pliku PDF z chmury.",
   },
   pt: {
     Home: "Início", "All PDF Tools": "Todas as ferramentas PDF", "Available soon": "Em breve",
@@ -187,6 +205,8 @@ const translations: Partial<Record<LanguageCode, Record<string, string>>> = {
     "Loading PDF pages...": "Carregando páginas PDF...", "Save & Download": "Salvar e baixar",
     "Add PDF files": "Adicionar arquivos PDF", "No pages remain. Add another PDF to continue.": "Não restam páginas. Adicione outro PDF para continuar.",
     "Close language selector": "Fechar seletor de idioma",
+    "Cloud picker setup is incomplete. Configure the public keys in the deployment environment.": "A configuração do seletor de nuvem está incompleta. Configure as chaves públicas no ambiente de implantação.",
+    "Could not load the selected PDF from cloud storage.": "Não foi possível carregar o PDF selecionado do armazenamento na nuvem.",
   },
   sv: {
     Home: "Hem", "All PDF Tools": "Alla PDF-verktyg", "Available soon": "Kommer snart",
@@ -200,6 +220,8 @@ const translations: Partial<Record<LanguageCode, Record<string, string>>> = {
     "Loading PDF pages...": "Läser in PDF-sidor...", "Save & Download": "Spara och ladda ned",
     "Add PDF files": "Lägg till PDF-filer", "No pages remain. Add another PDF to continue.": "Inga sidor återstår. Lägg till en annan PDF för att fortsätta.",
     "Close language selector": "Stäng språkval",
+    "Cloud picker setup is incomplete. Configure the public keys in the deployment environment.": "Konfigurationen av molnväljaren är ofullständig. Ange de offentliga nycklarna i driftsmiljön.",
+    "Could not load the selected PDF from cloud storage.": "Det gick inte att läsa in den valda PDF-filen från molnlagringen.",
   },
   vi: {
     Home: "Trang chủ", "All PDF Tools": "Tất cả công cụ PDF", "Available soon": "Sắp ra mắt",
@@ -213,6 +235,8 @@ const translations: Partial<Record<LanguageCode, Record<string, string>>> = {
     "Loading PDF pages...": "Đang tải trang PDF...", "Save & Download": "Lưu và tải xuống",
     "Add PDF files": "Thêm tệp PDF", "No pages remain. Add another PDF to continue.": "Không còn trang nào. Thêm một tệp PDF khác để tiếp tục.",
     "Close language selector": "Đóng bộ chọn ngôn ngữ",
+    "Cloud picker setup is incomplete. Configure the public keys in the deployment environment.": "Thiết lập trình chọn đám mây chưa hoàn tất. Hãy định cấu hình các khóa công khai trong môi trường triển khai.",
+    "Could not load the selected PDF from cloud storage.": "Không thể tải PDF đã chọn từ bộ nhớ đám mây.",
   },
   tr: {
     Home: "Ana Sayfa", "All PDF Tools": "Tüm PDF Araçları", "Available soon": "Yakında",
@@ -226,6 +250,8 @@ const translations: Partial<Record<LanguageCode, Record<string, string>>> = {
     "Loading PDF pages...": "PDF sayfaları yükleniyor...", "Save & Download": "Kaydet ve İndir",
     "Add PDF files": "PDF dosyaları ekle", "No pages remain. Add another PDF to continue.": "Sayfa kalmadı. Devam etmek için başka bir PDF ekleyin.",
     "Close language selector": "Dil seçiciyi kapat",
+    "Cloud picker setup is incomplete. Configure the public keys in the deployment environment.": "Bulut seçici kurulumu tamamlanmadı. Dağıtım ortamında herkese açık anahtarları yapılandırın.",
+    "Could not load the selected PDF from cloud storage.": "Seçilen PDF bulut depolama alanından yüklenemedi.",
   },
   ru: {
     Home: "Главная", "All PDF Tools": "Все инструменты PDF", "Available soon": "Скоро появится",
@@ -239,6 +265,8 @@ const translations: Partial<Record<LanguageCode, Record<string, string>>> = {
     "Loading PDF pages...": "Загрузка страниц PDF...", "Save & Download": "Сохранить и скачать",
     "Add PDF files": "Добавить файлы PDF", "No pages remain. Add another PDF to continue.": "Страниц не осталось. Добавьте другой PDF, чтобы продолжить.",
     "Close language selector": "Закрыть выбор языка",
+    "Cloud picker setup is incomplete. Configure the public keys in the deployment environment.": "Настройка облачного выбора не завершена. Укажите общедоступные ключи в среде развертывания.",
+    "Could not load the selected PDF from cloud storage.": "Не удалось загрузить выбранный PDF из облачного хранилища.",
   },
   uk: {
     Home: "Головна", "All PDF Tools": "Усі інструменти PDF", "Available soon": "Незабаром",
@@ -252,6 +280,8 @@ const translations: Partial<Record<LanguageCode, Record<string, string>>> = {
     "Loading PDF pages...": "Завантаження сторінок PDF...", "Save & Download": "Зберегти та завантажити",
     "Add PDF files": "Додати файли PDF", "No pages remain. Add another PDF to continue.": "Сторінок не залишилося. Додайте інший PDF, щоб продовжити.",
     "Close language selector": "Закрити вибір мови",
+    "Cloud picker setup is incomplete. Configure the public keys in the deployment environment.": "Налаштування хмарного вибору не завершено. Налаштуйте публічні ключі в середовищі розгортання.",
+    "Could not load the selected PDF from cloud storage.": "Не вдалося завантажити вибраний PDF із хмарного сховища.",
   },
   ar: {
     Home: "الرئيسية", "All PDF Tools": "جميع أدوات PDF", "Available soon": "قريبًا",
@@ -265,6 +295,8 @@ const translations: Partial<Record<LanguageCode, Record<string, string>>> = {
     "Loading PDF pages...": "جارٍ تحميل صفحات PDF...", "Save & Download": "حفظ وتنزيل",
     "Add PDF files": "إضافة ملفات PDF", "No pages remain. Add another PDF to continue.": "لا توجد صفحات متبقية. أضف ملف PDF آخر للمتابعة.",
     "Close language selector": "إغلاق محدد اللغة",
+    "Cloud picker setup is incomplete. Configure the public keys in the deployment environment.": "إعداد أداة اختيار الملفات السحابية غير مكتمل. اضبط المفاتيح العامة في بيئة النشر.",
+    "Could not load the selected PDF from cloud storage.": "تعذر تحميل ملف PDF المحدد من التخزين السحابي.",
   },
   hi: {
     Home: "होम", "All PDF Tools": "सभी PDF टूल", "Available soon": "जल्द उपलब्ध",
@@ -278,6 +310,8 @@ const translations: Partial<Record<LanguageCode, Record<string, string>>> = {
     "Loading PDF pages...": "PDF पृष्ठ लोड हो रहे हैं...", "Save & Download": "सहेजें और डाउनलोड करें",
     "Add PDF files": "PDF फ़ाइलें जोड़ें", "No pages remain. Add another PDF to continue.": "कोई पृष्ठ शेष नहीं है। जारी रखने के लिए एक और PDF जोड़ें।",
     "Close language selector": "भाषा चयन बंद करें",
+    "Cloud picker setup is incomplete. Configure the public keys in the deployment environment.": "क्लाउड पिकर सेटअप अधूरा है। डिप्लॉयमेंट वातावरण में सार्वजनिक कुंजियाँ कॉन्फ़िगर करें।",
+    "Could not load the selected PDF from cloud storage.": "चयनित PDF को क्लाउड स्टोरेज से लोड नहीं किया जा सका।",
   },
   th: {
     Home: "หน้าหลัก", "All PDF Tools": "เครื่องมือ PDF ทั้งหมด", "Available soon": "เร็วๆ นี้",
@@ -291,6 +325,8 @@ const translations: Partial<Record<LanguageCode, Record<string, string>>> = {
     "Loading PDF pages...": "กำลังโหลดหน้า PDF...", "Save & Download": "บันทึกและดาวน์โหลด",
     "Add PDF files": "เพิ่มไฟล์ PDF", "No pages remain. Add another PDF to continue.": "ไม่มีหน้าเหลือ เพิ่ม PDF อีกไฟล์เพื่อดำเนินการต่อ",
     "Close language selector": "ปิดตัวเลือกภาษา",
+    "Cloud picker setup is incomplete. Configure the public keys in the deployment environment.": "การตั้งค่าตัวเลือกไฟล์บนคลาวด์ยังไม่สมบูรณ์ โปรดกำหนดค่าคีย์สาธารณะในสภาพแวดล้อมการปรับใช้",
+    "Could not load the selected PDF from cloud storage.": "ไม่สามารถโหลด PDF ที่เลือกจากพื้นที่จัดเก็บบนคลาวด์ได้",
   },
   ko: {
     Home: "홈", "All PDF Tools": "모든 PDF 도구", "Available soon": "곧 제공 예정",
@@ -304,6 +340,8 @@ const translations: Partial<Record<LanguageCode, Record<string, string>>> = {
     "Loading PDF pages...": "PDF 페이지 불러오는 중...", "Save & Download": "저장 및 다운로드",
     "Add PDF files": "PDF 파일 추가", "No pages remain. Add another PDF to continue.": "남은 페이지가 없습니다. 계속하려면 다른 PDF를 추가하세요.",
     "Close language selector": "언어 선택기 닫기",
+    "Cloud picker setup is incomplete. Configure the public keys in the deployment environment.": "클라우드 선택기 설정이 완료되지 않았습니다. 배포 환경에서 공개 키를 구성하세요.",
+    "Could not load the selected PDF from cloud storage.": "클라우드 저장소에서 선택한 PDF를 불러오지 못했습니다.",
   },
   ja: {
     Home: "ホーム", "All PDF Tools": "すべてのPDFツール", "Available soon": "近日公開",
@@ -317,6 +355,8 @@ const translations: Partial<Record<LanguageCode, Record<string, string>>> = {
     "Loading PDF pages...": "PDFページを読み込み中...", "Save & Download": "保存してダウンロード",
     "Add PDF files": "PDFファイルを追加", "No pages remain. Add another PDF to continue.": "ページがありません。続行するには別のPDFを追加してください。",
     "Close language selector": "言語選択を閉じる",
+    "Cloud picker setup is incomplete. Configure the public keys in the deployment environment.": "クラウドピッカーの設定が完了していません。デプロイ環境で公開キーを設定してください。",
+    "Could not load the selected PDF from cloud storage.": "選択したPDFをクラウドストレージから読み込めませんでした。",
   },
   zh: {
     Home: "首页", "All PDF Tools": "所有 PDF 工具", "Available soon": "即将推出",
@@ -330,6 +370,8 @@ const translations: Partial<Record<LanguageCode, Record<string, string>>> = {
     "Loading PDF pages...": "正在加载 PDF 页面...", "Save & Download": "保存并下载",
     "Add PDF files": "添加 PDF 文件", "No pages remain. Add another PDF to continue.": "没有剩余页面。请添加另一个 PDF 以继续。",
     "Close language selector": "关闭语言选择器",
+    "Cloud picker setup is incomplete. Configure the public keys in the deployment environment.": "云端选择器尚未配置完成。请在部署环境中配置公开密钥。",
+    "Could not load the selected PDF from cloud storage.": "无法从云存储加载所选 PDF。",
   },
 };
 

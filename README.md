@@ -41,6 +41,17 @@ Use the language selector in the header to change the interface language. The se
 
 When adding or changing interface copy, pass the English source text through `translate` and add its translation to each supported language dictionary. Text without a dictionary entry falls back to English.
 
+## Google Drive and Dropbox
+
+PDF tools can import files from Google Drive and Dropbox. These pickers download selected PDFs directly into the browser; the app does not upload them to its server. Configure the following public app identifiers before building or deploying:
+
+- `NEXT_PUBLIC_GOOGLE_API_KEY`: Create an API key in Google Cloud, enable the Google Picker API and Drive API, and restrict the key to your website origins and those APIs.
+- `NEXT_PUBLIC_GOOGLE_CLIENT_ID`: Create a web OAuth client and add your website origin to its authorized JavaScript origins. The picker requests the `drive.file` scope, which grants access to files the user selects.
+- `NEXT_PUBLIC_GOOGLE_APP_ID`: The numeric Google Cloud project number associated with the API key and OAuth client.
+- `NEXT_PUBLIC_DROPBOX_APP_KEY`: Create a Dropbox Chooser app and register the domains where the site is hosted.
+
+These `NEXT_PUBLIC_` values are included in the browser bundle and are not secrets. Do not put client secrets in them. Restrict the Google API key and configure the provider origins. Since Next.js embeds public variables at build time, rebuild after changing them.
+
 ## Search engine setup
 
 Set `NEXT_PUBLIC_SITE_URL` to the canonical production origin (for example, `https://your-domain.com`) before deploying. It is used for canonical, social, robots, and sitemap URLs; those absolute URLs are omitted until the variable is configured. The root layout provides page metadata and SoftwareApplication/WebSite structured data, while `app/robots.ts`, `app/sitemap.ts`, and `app/opengraph/route.tsx` provide crawler and sharing assets.

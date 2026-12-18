@@ -8,9 +8,9 @@ import PdfWorkspace from "./PdfWorkspace";
 import PdfCompressionWorkspace from "./PdfCompressionWorkspace";
 import PdfPasswordWorkspace from "./PdfPasswordWorkspace";
 import BrandMark from "./BrandMark";
+import CloudPdfPicker from "./CloudPdfPicker";
 import {
   ChevronDown,
-  FileText,
   Upload,
   X,
 } from "lucide-react";
@@ -493,6 +493,13 @@ export default function PdfToolsApp({ initialToolSlug }: { initialToolSlug?: str
                   <Upload className="h-5 w-5" />
                   {t("Choose Files")}
                 </button>
+                {activeTool.accept === "application/pdf" && (
+                  <CloudPdfPicker
+                    language={language}
+                    multiple={Boolean(activeTool.multiple)}
+                    onFilesSelected={(files) => setSelectedFiles(files)}
+                  />
+                )}
                 <p className="mt-3 text-sm text-slate-600">
                   {t("or drop {format} here", {
                     format: t(activeTool.accept.startsWith(".")
