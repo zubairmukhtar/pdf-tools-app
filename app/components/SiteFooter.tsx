@@ -117,7 +117,12 @@ export default function SiteFooter() {
 
         <div className="flex flex-col gap-3 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
           <p>© ezpdfly. Free tools for everyday files.</p>
-          <p>Simple, useful, and ready when you are.</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link href="/privacy-notice" className={linkClassName}>
+              Privacy Notice
+            </Link>
+            <p>Simple, useful, and ready when you are.</p>
+          </div>
         </div>
       </div>
     </footer>

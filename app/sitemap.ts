@@ -11,6 +11,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    {
+      url: `${siteUrl}/privacy-notice`,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
     ...tools.map((tool) => ({
       url: `${siteUrl}${getToolPath(tool.slug)}`,
       changeFrequency: "monthly" as const,

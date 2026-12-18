@@ -45,7 +45,7 @@ When adding or changing interface copy, pass the English source text through `tr
 
 PDF tools can import files from Google Drive and Dropbox. These pickers download selected PDFs directly into the browser; the app does not upload them to its server. Configure the following public app identifiers before building or deploying:
 
-- `NEXT_PUBLIC_GOOGLE_API_KEY`: Create an API key in Google Cloud, enable the Google Picker API and Drive API, and restrict the key to your website origins and those APIs.
+- `NEXT_PUBLIC_GOOGLE_API_KEY`: Create an API key in Google Cloud and enable the Google Picker API and Drive API. Restrict it to your website origin and `https://docs.google.com/*` under website restrictions, and restrict API access to the Picker API and Drive API.
 - `NEXT_PUBLIC_GOOGLE_CLIENT_ID`: Create a web OAuth client and add your website origin to its authorized JavaScript origins. The picker requests the `drive.file` scope, which grants access to files the user selects.
 - `NEXT_PUBLIC_GOOGLE_APP_ID`: The numeric Google Cloud project number associated with the API key and OAuth client.
 - `NEXT_PUBLIC_DROPBOX_APP_KEY`: Create a Dropbox Chooser app and register the domains where the site is hosted.
