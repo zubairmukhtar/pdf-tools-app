@@ -20,7 +20,10 @@ export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    setVisible(!hasConsentChoice());
+    const frame = window.requestAnimationFrame(() => {
+      setVisible(!hasConsentChoice());
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   function choose(choice: "accepted" | "rejected") {
